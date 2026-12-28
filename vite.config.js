@@ -131,8 +131,8 @@ const securityHeaders = {
   // Referrer policy — don't leak full URL cross-origin
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 
-  // Permissions policy — restrict unnecessary browser APIs
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  // Permissions policy — allow camera/microphone/geolocation on same origin for Crop Doctor & Voice AI
+  'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(self), payment=()',
 
   // Prevent sensitive pages being cached by intermediate proxies
   'Cache-Control': 'no-store, no-cache, must-revalidate',
