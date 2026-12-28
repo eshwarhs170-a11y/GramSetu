@@ -42,6 +42,18 @@ export const karnatakaPopularCrops = [
     img: '/crops/Arecanut.jpg'
   },
   {
+    crop: 'Kobbari / Copra',
+    market: 'Tiptur APMC (Tumakuru)',
+    min: '₹12,200',
+    max: '₹14,800',
+    price: '₹13,500',
+    unit: 'per quintal',
+    trend: 'up',
+    change: '+₹250',
+    status: 'ACTUAL',
+    img: '/crops/Coconut.jpg'
+  },
+  {
     crop: 'Paddy',
     market: 'Mysuru APMC',
     min: '₹1,800',

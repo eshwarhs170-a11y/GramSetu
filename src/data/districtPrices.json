@@ -921,6 +921,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Chamarajanagar APMC",
+      "min": "₹11,300",
+      "max": "₹13,500",
+      "price": "₹12,400",
+      "trend": "up",
+      "change": "+₹120",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Chikkaballapur": [
@@ -1185,6 +1198,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Kadur APMC, Chikkamagaluru",
+      "min": "₹11,900",
+      "max": "₹14,300",
+      "price": "₹13,100",
+      "trend": "up",
+      "change": "+₹190",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Chitradurga": [
@@ -1317,6 +1343,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Hiriyur APMC, Chitradurga",
+      "min": "₹11,800",
+      "max": "₹14,200",
+      "price": "₹13,000",
+      "trend": "up",
+      "change": "+₹180",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Dakshina Kannada": [
@@ -1449,6 +1488,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Mangaluru APMC",
+      "min": "₹11,500",
+      "max": "₹13,700",
+      "price": "₹12,600",
+      "trend": "up",
+      "change": "+₹130",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Davanagere": [
@@ -1977,6 +2029,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Arsikere APMC, Hassan",
+      "min": "₹12,000",
+      "max": "₹14,500",
+      "price": "₹13,200",
+      "trend": "up",
+      "change": "+₹200",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Haveri": [
@@ -2769,6 +2834,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Maddur APMC, Mandya",
+      "min": "₹11,500",
+      "max": "₹13,800",
+      "price": "₹12,700",
+      "trend": "up",
+      "change": "+₹150",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Mysuru": [
@@ -2901,6 +2979,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Mysuru APMC",
+      "min": "₹11,600",
+      "max": "₹13,900",
+      "price": "₹12,800",
+      "trend": "up",
+      "change": "+₹160",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Raichur": [
@@ -3165,6 +3256,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Channapatna APMC, Ramanagara",
+      "min": "₹11,400",
+      "max": "₹13,600",
+      "price": "₹12,500",
+      "trend": "up",
+      "change": "+₹140",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Shivamogga": [
@@ -3297,9 +3401,35 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Shivamogga APMC",
+      "min": "₹11,700",
+      "max": "₹14,000",
+      "price": "₹12,900",
+      "trend": "up",
+      "change": "+₹150",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Tumkuru": [
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Tiptur APMC, Tumakuru",
+      "min": "₹12,200",
+      "max": "₹14,800",
+      "price": "₹13,500",
+      "trend": "up",
+      "change": "+₹250",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
+    },
     {
       "crop": "Ragi",
       "market": "Tumakuru APMC",
@@ -3574,6 +3704,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Udupi APMC",
+      "min": "₹11,500",
+      "max": "₹13,700",
+      "price": "₹12,600",
+      "trend": "up",
+      "change": "+₹120",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Uttara Kannada": [
@@ -3706,6 +3849,19 @@
       "unit": "per quintal",
       "date": "28 Jul 2026",
       "status": "ESTIMATED"
+    },
+    {
+      "crop": "Kobbari / Copra",
+      "market": "Sirsi APMC, Uttara Kannada",
+      "min": "₹11,600",
+      "max": "₹13,800",
+      "price": "₹12,700",
+      "trend": "up",
+      "change": "+₹140",
+      "img": "/crops/Coconut.jpg",
+      "unit": "per quintal",
+      "date": "28 Dec 2026",
+      "status": "ACTUAL"
     }
   ],
   "Vijayapura": [

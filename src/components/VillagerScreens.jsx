@@ -2742,6 +2742,7 @@ export function MarketScreen() {
     const yieldPerAcre = {
       'Ragi': 12, 'Arecanut': 8, 'Jowar': 15, 'Maize': 22, 'Sugarcane': 35,
       'Paddy': 18, 'Coffee': 6, 'Tomato': 80, 'Groundnut': 10, 'Tur': 8,
+      'Kobbari / Copra': 7, 'Copra (Kobbari)': 7, 'Coconut': 12,
     }[cropKey] || 10
     const estYield = (parseFloat(landArea) * yieldPerAcre).toFixed(1)
     const estRevenue = Math.round(estYield * rawPrice)
@@ -2754,64 +2755,77 @@ export function MarketScreen() {
       {/* Market Navigation Mode Switcher: APMC Mandi Rates vs Live Buyers & Direct Sell */}
       <div style={{
         display: 'flex',
-        gap: 12,
+        alignItems: 'stretch',
+        gap: 6,
         background: 'var(--bg-card, #fff)',
-        padding: '6px 8px',
-        borderRadius: 14,
+        padding: 5,
+        borderRadius: 12,
         border: '1.5px solid var(--border-light, #e2e8f0)',
-        marginBottom: 20,
+        marginBottom: 18,
         boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
-        width: 'fit-content'
+        width: '100%',
+        maxWidth: 500
       }}>
         <button
           onClick={() => setMarketSection('apmc')}
           style={{
-            padding: '10px 20px',
-            borderRadius: 10,
+            flex: 1,
+            minWidth: 0,
+            padding: '9px 12px',
+            borderRadius: 9,
             border: 'none',
-            fontWeight: 800,
-            fontSize: 14,
+            fontWeight: 700,
+            fontSize: 'clamp(12px, 3.2vw, 13.5px)',
+            lineHeight: 1.2,
+            whiteSpace: 'nowrap',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: 8,
+            justifyContent: 'center',
+            gap: 6,
             transition: 'all 0.2s',
             background: marketSection === 'apmc' ? 'linear-gradient(135deg, #059669, #047857)' : 'transparent',
             color: marketSection === 'apmc' ? '#fff' : 'var(--text-secondary, #64748b)',
-            boxShadow: marketSection === 'apmc' ? '0 4px 12px rgba(5,150,105,0.3)' : 'none'
+            boxShadow: marketSection === 'apmc' ? '0 3px 10px rgba(5,150,105,0.28)' : 'none'
           }}
         >
-          <span>🌾</span>
-          <span>{lang === 'kn' ? 'ಎಪಿಎಂಸಿ ಮಂಡಿ ದರಗಳು' : 'APMC Mandi Prices'}</span>
+          <span style={{ flexShrink: 0 }}>🌾</span>
+          <span>{lang === 'kn' ? 'ಎಪಿಎಂಸಿ ಮಂಡಿ' : 'APMC Mandi'}</span>
         </button>
 
         <button
           onClick={() => setMarketSection('liveBuyers')}
           style={{
-            padding: '10px 20px',
-            borderRadius: 10,
+            flex: 1,
+            minWidth: 0,
+            padding: '9px 12px',
+            borderRadius: 9,
             border: 'none',
-            fontWeight: 800,
-            fontSize: 14,
+            fontWeight: 700,
+            fontSize: 'clamp(12px, 3.2vw, 13.5px)',
+            lineHeight: 1.2,
+            whiteSpace: 'nowrap',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: 8,
+            justifyContent: 'center',
+            gap: 6,
             transition: 'all 0.2s',
             background: marketSection === 'liveBuyers' ? 'linear-gradient(135deg, #2563eb, #1d4ed8)' : 'transparent',
             color: marketSection === 'liveBuyers' ? '#fff' : 'var(--text-secondary, #64748b)',
-            boxShadow: marketSection === 'liveBuyers' ? '0 4px 12px rgba(37,99,235,0.3)' : 'none'
+            boxShadow: marketSection === 'liveBuyers' ? '0 3px 10px rgba(37,99,235,0.28)' : 'none'
           }}
         >
-          <span>🤝</span>
-          <span>{lang === 'kn' ? 'ನೇರ ಖರೀದಿದಾರರು & ಮಾರಾಟ' : 'Live Buyers & Direct Sell'}</span>
+          <span style={{ flexShrink: 0 }}>🤝</span>
+          <span>{lang === 'kn' ? 'ನೇರ ಮಾರಾಟ' : 'Live Buyers'}</span>
           <span style={{
             background: marketSection === 'liveBuyers' ? 'rgba(255,255,255,0.25)' : '#dbeafe',
             color: marketSection === 'liveBuyers' ? '#fff' : '#1e40af',
-            fontSize: 10,
+            fontSize: 9.5,
             fontWeight: 800,
-            padding: '2px 7px',
-            borderRadius: 999
+            padding: '2px 6px',
+            borderRadius: 999,
+            flexShrink: 0
           }}>
             0% Comm.
           </span>
