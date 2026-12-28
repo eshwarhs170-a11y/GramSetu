@@ -1,7 +1,21 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+// Gemini AI calls are proxied through the server-side /api/gemini route
+// so GEMINI_API_KEY is never exposed in the browser bundle.
+async function postGeminiProxy(payload, timeoutMs = 15000) {
+  const fetchPromise = fetch('/api/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).then(async (res) => {
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.text || null;
+  }).catch((err) => {
+    console.warn('Gemini proxy request failed:', err.message?.slice(0, 80));
+    return null;
+  });
 
-const apiKey = import.meta.env.VITE_GEMINI_API_KEY || import.meta.env.VITE_FIREBASE_API_KEY;
-const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
+  return withTimeout(fetchPromise, timeoutMs, null);
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // INSTANT ANSWERS — Rich crop + scheme knowledge, no API needed
@@ -137,34 +151,9 @@ function withTimeout(promise, ms, fallback) {
 // callGemini — calls Gemini 3.6 Flash / 2.5 Flash with a comprehensive prompt
 // ─────────────────────────────────────────────────────────────────────────────
 export async function callGemini(prompt, systemInstruction) {
-  if (!genAI) return null;
-  const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-latest'];
-  
-  for (const modelName of modelsToTry) {
-    let retries = 2;
-    while (retries >= 0) {
-      try {
-        const model = genAI.getGenerativeModel({
-          model: modelName,
-          systemInstruction,
-        });
-        const resultPromise = model.generateContent(prompt).then(r => r.response.text());
-        const text = await withTimeout(resultPromise, 12000, null);
-        if (text && text.trim().length > 0) return text;
-        break; // If successful or null (timeout), break the retry loop
-      } catch (error) {
-        if (error.message?.includes('429') && retries > 0) {
-          retries--;
-          console.warn(`429 Rate limit on ${modelName}, retrying in 2s...`);
-          await new Promise(resolve => setTimeout(resolve, 2000));
-          continue;
-        }
-        console.warn(`Gemini API error with ${modelName}:`, error.message?.slice(0, 80));
-        break; // On other errors or out of retries, try the next model
-      }
-    }
-  }
-  return null;
+  if (!prompt) return null;
+  const text = await postGeminiProxy({ action: 'generate', prompt, systemInstruction }, 15000);
+  return text && text.trim().length > 0 ? text : null;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -545,25 +534,17 @@ If crop: {"isCrop": true, "cropName": "exact crop name", "diseaseName": "exact d
 
 
 
-  // 1. Try Gemini Vision API models
-  if (genAI) {
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-    for (const modelName of modelsToTry) {
-      try {
-        const model = genAI.getGenerativeModel({ model: modelName });
-        const imagePart = { inlineData: { data: base64Image, mimeType } };
-        const resultPromise = model.generateContent([prompt, imagePart]).then(r => r.response.text());
-        const text = await withTimeout(resultPromise, 15000, null);
-        if (text) {
-          const jsonMatch = text.match(/\{[\s\S]*\}/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            if (parsed && typeof parsed.isCrop === 'boolean') return parsed;
-          }
-        }
-      } catch (error) {
-        console.warn(`Gemini Vision error with ${modelName}:`, error.message?.slice(0, 80));
+  // 1. Try Gemini Vision API via server proxy
+  const text = await postGeminiProxy({ action: 'vision', prompt, base64Image, mimeType }, 18000);
+  if (text) {
+    try {
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]);
+        if (parsed && typeof parsed.isCrop === 'boolean') return parsed;
       }
+    } catch (error) {
+      console.warn('Gemini Vision parse error:', error.message?.slice(0, 80));
     }
   }
 
@@ -576,19 +557,10 @@ If crop: {"isCrop": true, "cropName": "exact crop name", "diseaseName": "exact d
 // callGeminiTranslate — Translates agricultural text to target language
 // ─────────────────────────────────────────────────────────────────────────────
 export async function callGeminiTranslate(text, targetLang) {
-  if (!genAI || !text) return null;
-  const langName = targetLang === 'kn' ? 'Kannada' : targetLang === 'hi' ? 'Hindi' : 'English';
-  try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-    const prompt = `Translate the following agricultural advisory text into ${langName}. Keep technical terms like chemical names as-is. Return ONLY the translated text, no explanation:\n\n${text}`;
-    const resultPromise = model.generateContent(prompt).then(r => r.response.text());
-    const translated = await withTimeout(resultPromise, 10000, null);
-    if (!translated || translated.trim().length === 0) return null;
-    return translated.replace(/[*#_`]/g, '').trim();
-  } catch (error) {
-    console.warn('Gemini Translate error:', error.message?.slice(0, 80));
-    return null;
-  }
+  if (!text) return null;
+  const translated = await postGeminiProxy({ action: 'translate', text, targetLang }, 12000);
+  if (!translated || translated.trim().length === 0) return null;
+  return translated.replace(/[*#_`]/g, '').trim();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -698,15 +670,6 @@ export async function processVoiceCommand(transcript, lang = 'en') {
   }
 
   // ── 3. GEMINI AI ──────────────────────────────────────────────────────────
-  if (!genAI) {
-    const fallbacks = {
-      en: 'GramSetu helps Karnataka farmers access government schemes, market prices, and crop disease information. Please visit your dashboard for details.',
-      kn: 'ಗ್ರಾಮಸೇತು ರೈತರಿಗೆ ಸರ್ಕಾರಿ ಯೋಜನೆ, ಮಾರುಕಟ್ಟೆ ಬೆಲೆ, ಮತ್ತು ಬೆಳೆ ರೋಗ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ. ಡ್ಯಾಶ್ಬೋರ್ಡ್ ತೆರೆಯಿರಿ.',
-      hi: 'ग्रामसेतु किसानों को सरकारी योजनाएं, बाजार भाव, और फसल रोग जानकारी प्रदान करता है।',
-    };
-    return { type: 'chat', response: fallbacks[lang] || fallbacks.en };
-  }
-
   const systemInstruction = buildSystemInstruction(lang);
 
   try {

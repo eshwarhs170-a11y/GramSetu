@@ -17,25 +17,29 @@ import {
   HelpCircle, MapPinOff, MessageSquarePlus, Loader2
 } from 'lucide-react'
 import * as Icons from 'lucide-react'
-import { GoogleGenerativeAI } from '@google/generative-ai'
 
 import { db } from '../firebase'
 import { collection, onSnapshot, query, orderBy, deleteDoc, doc, addDoc, updateDoc, setDoc, arrayUnion, serverTimestamp, getDocs } from 'firebase/firestore'
 import { generateOfficialNoticePDF } from '../utils/generateOfficialNoticePDF'
 
-// ── Gemini AI for translation ──────────────────────────────────────────────────
-const _apiKey = import.meta.env.VITE_GEMINI_API_KEY || import.meta.env.VITE_FIREBASE_API_KEY
-const _genAI = _apiKey ? new GoogleGenerativeAI(_apiKey) : null
-
+// ── Gemini AI for translation (proxied via /api/gemini) ───────────────────────
 async function translateText(text, targetLang) {
-  if (!_genAI || !text) return text
+  if (!text) return text
   const langName = targetLang === 'kn' ? 'Kannada' : 'Hindi'
   try {
-    const model = _genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
-    const result = await model.generateContent(
-      `Translate this government announcement text to ${langName}. Keep proper nouns, numbers, and dates as-is. Return ONLY the translated text, nothing else.\n\nText: ${text}`
-    )
-    return result.response.text().trim()
+    const res = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'translate',
+        text,
+        targetLang,
+        prompt: `Translate this government announcement text to ${langName}. Keep proper nouns, numbers, and dates as-is. Return ONLY the translated text, nothing else.\n\nText: ${text}`,
+      }),
+    })
+    if (!res.ok) return text
+    const data = await res.json()
+    return data?.text ? data.text.trim() : text
   } catch (e) {
     console.warn('Translation failed:', e)
     return text

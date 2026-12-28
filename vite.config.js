@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import nodemailer from 'nodemailer'
+import geminiHandler from './api/gemini.js'
 
 const sendOtpPlugin = () => {
   return {
@@ -70,6 +71,37 @@ const sendOtpPlugin = () => {
             } catch (err) {
               console.error(err)
               res.statusCode = 500
+              res.end(JSON.stringify({ error: err.message }))
+            }
+          })
+        } else if (req.url === '/api/gemini') {
+          let body = ''
+          req.on('data', chunk => {
+            body += chunk.toString()
+          })
+          req.on('end', async () => {
+            try {
+              const env = loadEnv('', process.cwd(), '')
+              if (env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY) {
+                process.env.GEMINI_API_KEY = env.GEMINI_API_KEY
+              }
+              req.body = body ? JSON.parse(body) : {}
+              const wrappedRes = {
+                status(code) {
+                  res.statusCode = code
+                  return this
+                },
+                json(data) {
+                  res.setHeader('Content-Type', 'application/json')
+                  res.end(JSON.stringify(data))
+                  return this
+                },
+              }
+              await geminiHandler(req, wrappedRes)
+            } catch (err) {
+              console.error(err)
+              res.statusCode = 500
+              res.setHeader('Content-Type', 'application/json')
               res.end(JSON.stringify({ error: err.message }))
             }
           })
